@@ -56,7 +56,7 @@ jobs:
   no-silent-revert:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: monsiaz/no-silent-revert@v0.1.0
