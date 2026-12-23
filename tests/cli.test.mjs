@@ -32,6 +32,12 @@ test("exits 1 and names the file and the commit it undoes", () => {
   assert.match(stdout, /^ {2}undoes [0-9a-f]{7} 2026-06-02 a to a2\n {4}a\.txt$/m);
 });
 
+test("a head given as a full commit id is printed short", () => {
+  const { dir, git } = staleBranch();
+  const { stdout } = runCli(dir, ["--base", "main", "--head", git(["rev-parse", "feature"])]);
+  assert.match(stdout, /^1 file in [0-9a-f]{7} is back to content/);
+});
+
 test("exits 0 on a branch without revert", () => {
   const { dir, git, commit } = scratchRepo();
   git(["checkout", "-q", "-b", "feature"]);

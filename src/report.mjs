@@ -6,7 +6,8 @@ function files(count) {
 }
 
 /** @param {import("./check.mjs").Outcome} outcome */
-export function textReport({ base, head, days, changedFiles, reverts, allowedBy, allowMarker, tolerate, failed }) {
+export function textReport({ base, head: headRef, days, changedFiles, reverts, allowedBy, allowMarker, tolerate, failed }) {
+  const head = /^[0-9a-f]{40}$/.test(headRef) ? headRef.slice(0, 7) : headRef;
   if (reverts.length === 0) {
     return `ok: ${files(changedFiles)} changed by ${head}, none set back to content ${base} had in the ${days} days before the merge base.`;
   }
