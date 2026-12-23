@@ -56,7 +56,7 @@ jobs:
   no-silent-revert:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: monsiaz/no-silent-revert@v0.1.0
@@ -166,4 +166,4 @@ $ npm run lint && npm run typecheck && npm test
 
 The sources are plain ES modules typed with JSDoc and checked by `tsc --strict`. The tests build scratch repositories with git and cover the stale tree, partial reverts, renames, merge commits, excludes, the marker and shallow clones.
 
-MIT, [Simon Azoulay](https://github.com/monsiaz).
+MIT licence, [Simon Azoulay](https://github.com/monsiaz).
