@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh examples/stale-branch.sh "$RUNNER_TEMP/demo-shop"
+
+      - name: The stale branch of the example fails
+        id: stale
+        continue-on-error: true
+        uses: ./
+        with:
+          working-directory: ${{ runner.temp }}/demo-shop
+          base: main
+          head: agent/footer-copy
+      - if: steps.stale.outcome != 'failure'
+        run: exit 1
+
+      - name: The same branch passes once the revert is declared
+        uses: ./
+        with:
+          working-directory: ${{ runner.temp }}/demo-shop
+          base: main
+          head: agent/footer-copy
+          title: Roll the cart back [allow-revert]
+
+  no-silent-revert:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./

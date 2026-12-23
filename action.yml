@@ -1,0 +1,59 @@
+name: No silent revert
+description: Fails a pull request that sets files back to content the base branch has since replaced
+author: Simon Azoulay
+branding:
+  icon: rotate-ccw
+  color: orange
+
+inputs:
+  base:
+    description: Ref of the branch the pull request targets. Defaults to origin/<base branch of the pull request>.
+    default: ""
+  head:
+    description: Commit to check. Defaults to the head commit of the pull request.
+    default: ""
+  allow-marker:
+    description: Text that declares an intended revert, looked for in the pull request title and in the commit messages of the branch.
+    default: "[allow-revert]"
+  title:
+    description: Text searched for the marker. Defaults to the pull request title.
+    default: ""
+  exclude:
+    description: "Paths to ignore, one glob per line: dist/, *.snap, docs/**/*.pdf"
+    default: ""
+  days:
+    description: Days of base history to compare with, counted back from the merge base.
+    default: "30"
+  tolerate:
+    description: Number of reverted files accepted before the check fails.
+    default: "0"
+  working-directory:
+    description: Directory of the repository to check.
+    default: "."
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base || format('origin/{0}', github.base_ref) }}
+        HEAD_COMMIT: ${{ inputs.head || github.event.pull_request.head.sha || 'HEAD' }}
+        ALLOW_MARKER: ${{ inputs.allow-marker }}
+        PR_TITLE: ${{ inputs.title || github.event.pull_request.title }}
+        EXCLUDE: ${{ inputs.exclude }}
+        DAYS: ${{ inputs.days }}
+        TOLERATE: ${{ inputs.tolerate }}
+        REPO: ${{ inputs.working-directory }}
+      run: |
+        args=(--repo "$REPO" --base "$BASE" --head "$HEAD_COMMIT" --days "$DAYS" --tolerate "$TOLERATE" --allow-marker "$ALLOW_MARKER")
+        while IFS= read -r glob; do
+          if [ -n "$glob" ]; then args+=(--exclude "$glob"); fi
+        done <<< "$EXCLUDE"
+
+        status=0
+        node "$GITHUB_ACTION_PATH/bin/no-silent-revert.mjs" "${args[@]}" > "$RUNNER_TEMP/no-silent-revert.txt" 2>&1 || status=$?
+        cat "$RUNNER_TEMP/no-silent-revert.txt"
+        if [ "$status" -ne 0 ]; then
+          { echo '```'; cat "$RUNNER_TEMP/no-silent-revert.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit "$status"
