@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" width="880" height="200" role="img" aria-label="no-silent-revert: a branch whose content points back to an old commit of main">
+  <rect width="880" height="200" rx="14" fill="#0A0A0A"/>
+  <text x="48" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="30" font-weight="600" fill="#F2F0EA">no-silent-revert</text>
+  <text x="48" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#A9A69E">head blob = an old blob of main: fail</text>
+  <g fill="none" stroke="#F2F0EA" stroke-width="2" stroke-linecap="round">
+    <path d="M500 128H832"/>
+    <path d="M760 128C760 92 772 72 800 72"/>
+  </g>
+  <g fill="#0A0A0A" stroke="#F2F0EA" stroke-width="2">
+    <circle cx="520" cy="128" r="7"/>
+    <circle cx="600" cy="128" r="7"/>
+    <circle cx="680" cy="128" r="7"/>
+    <circle cx="760" cy="128" r="7"/>
+  </g>
+  <rect x="793" y="65" width="14" height="14" rx="2.5" fill="#FF8A1F"/>
+  <path d="M786 66C740 44 640 52 602 114" fill="none" stroke="#FF8A1F" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/>
+  <path d="M600 116l1-13M600 116l12-6" fill="none" stroke="#FF8A1F" stroke-width="2" stroke-linecap="round"/>
+</svg>
